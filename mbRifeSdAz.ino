@@ -1300,7 +1300,7 @@ void LoadDefaultDiagnoses() {
 
 void InitializeSDAndSettings() {
   // FIX - standard Arduino SD library uses SD.begin(csPin).
-  if (!SD.begin(SD_CS)) {
+  if (!SD.begin(SPI_HALF_SPEED, SD_CS)) {
     DisplayErrorMessage("SD card is not present");
     delay(3000);
     LoadDefaultDiagnoses();
