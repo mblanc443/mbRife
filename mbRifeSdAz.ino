@@ -38,19 +38,19 @@
 #endif
 
 // USER CONFIGURATION
-#define SHRT_RETRY_SEC 4
+#define SHRT_RETRY_SEC                         4
 #define SHRT_RETRY_MS  (SHRT_RETRY_SEC * 1000UL)
 
 // NEW - shared delay for regular treatment and AngelZ.
 // Timer starts immediately after pin 12 is set LOW.
-#define START_TREATMENT_DELAY_SEC 2
+#define START_TREATMENT_DELAY_SEC                                    2
 #define START_TREATMENT_DELAY_MS  (START_TREATMENT_DELAY_SEC * 1000UL)
 
 // NEW - countdown area during the shared startup delay.
 #define START_CD_X 107
-#define START_CD_Y 34
+#define START_CD_Y  34
 #define START_CD_W 213
-#define START_CD_H 28
+#define START_CD_H  28
 
 // Pins
 #define pinEncoderCW      2
@@ -100,9 +100,9 @@ AD9833 gen(pinGenCS);
 const float R1 = 32000.0;
 const float R2 = 8000.0;
 const float referenceVoltage = 1.1;
-const float BATTERY_LOW_V = 3.3;
+const float BATTERY_LOW_V    = 9.9;
 
-#define BATTERY_LOW_COUNT 3
+#define BATTERY_LOW_COUNT      3
 #define BATTERY_CHECK_MS  1000UL
 
 // Default diagnoses
@@ -196,7 +196,7 @@ const int TITLE_BAR_HIGHT = 30;
 #define LEVEL_GREEN_BARS 14
 
 // Emergency short protection
-#define SHRT_THRESHOLD_MAX 1020
+#define SHRT_THRESHOLD_MAX 0xFF  // 1020
 #define SHRT_BEEP_FREQ     1000
 #define SHRT_BEEP_INTERVAL 500UL
 #define SHRT_BEEP_DURATION 100
