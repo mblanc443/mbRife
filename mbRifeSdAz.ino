@@ -3,15 +3,8 @@
 // Pin 11: HIGH = output paused, LOW = output enabled
 // Pin 12: HIGH = amplifier power OFF, LOW = amplifier power ON
 // Pin 13: LOW = amplifier outputs blocked, HIGH = outputs open
+// Pin A0 measures battery voltage and issues alert if over threshold defined in line 96
 // Pin A1 measures the output signal and is used for short detection
-//
-// FIX - original encoder and button interrupt handlers are retained.
-// FIX - regular treatment and AngelZ use the same startup delay:
-//       pin 12 LOW -> delay -> pin 13 HIGH -> pin 11 LOW -> check A1.
-// FIX - the startup delay is serviced in loop(), without a blocking wait.
-// FIX - on a detected short, pin 11 goes HIGH and pin 13 goes LOW.
-//       Amplifier power on pin 12 remains ON during a short retry.
-// FIX - AngelZ remains pulsed when the amplifier output is retried.
 
 #include <EEPROM.h>
 #include <AD9833.h>
