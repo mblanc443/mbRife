@@ -117,40 +117,40 @@ const int frequencies[] PROGMEM = {
 };
 
 // Dynamic runtime arrays
-char **diagnosis_names = NULL;
-int *diagnosis_time_sec = NULL;
+char **diagnosis_names      = NULL;
+int *diagnosis_time_sec     = NULL;
 int **diagnosis_frequencies = NULL;
 
-int num_diagnoses = 0;
+int num_diagnoses      = 0;
 int capacity_diagnoses = 0;
 
 const int SCROLL_DOWN = 0;
-const int SCROLL_UP = 1;
-const int ONE_BEEP = 1;
+const int SCROLL_UP   = 1;
+const int ONE_BEEP    = 1;
 const int THREE_BEEPS = 3;
 
-const int PIEZO_BEEP_TONE = 2000;
+const int PIEZO_BEEP_TONE   = 2000;
 const int PEIZO_BEEP_LENGTH = 1000;
-const int PEIZO_BEEP_PAUSE = 500;
+const int PEIZO_BEEP_PAUSE  =  500;
 
 const byte ITEMS_PER_PAGE = 8;
 
 // State variables
-byte selectedItem = 1;
+byte selectedItem     = 1;
 byte prevSelectedItem = 1;
-byte pageOffset = 0;
-byte eepromAddress = 0;
+byte pageOffset       = 0;
+byte eepromAddress    = 0;
 
 char* titleLine = (char*)"DIAGNOSES:";
 
 bool isGeneratingFrequency = false;
-uint16_t intFreqToGenerate = 0;
-bool isSineWave = true;
+uint16_t intFreqToGenerate =     0;
+bool isSineWave            =  true;
 
 // Original encoder and button interrupt state.
-volatile bool encoderMoved = false;
+volatile bool encoderMoved    = false;
 volatile bool btnEnterPressed = false;
-volatile int buttonOutput = 0;
+volatile int buttonOutput     =     0;
 
 enum {
   STATE_NORMAL,
@@ -158,23 +158,23 @@ enum {
   STATE_LONG
 };
 
-long LONG_DELTA = 1500UL;
+long LONG_DELTA   = 1500UL;
 long DEBOUNCE_DELTA = 30UL;
 
 // NEW - shared startup state for regular treatment and AngelZ.
-bool treatmentStartPending = false;
-bool treatmentStartIsAngelZ = false;
-unsigned long treatmentPowerOnAt = 0;
+bool treatmentStartPending       = false;
+bool treatmentStartIsAngelZ      = false;
+unsigned long treatmentPowerOnAt =     0;
 unsigned long lastStartCountdown = 0xFFFFFFFFUL;
 
 // Frame / list constants
-const int FRAME_X = 2;
-const int FRAME_Y = 2;
+const int FRAME_X =   2;
+const int FRAME_Y =   2;
 const int FRAME_W = 316;
 const int FRAME_H = 236;
 
-const int LIST_Y_START = 50;
-const int ITEM_HEIGHT = 24;
+const int LIST_Y_START    = 50;
+const int ITEM_HEIGHT     = 24;
 const int TITLE_BAR_HIGHT = 30;
 
 // Level indicator constants
@@ -196,40 +196,40 @@ const int TITLE_BAR_HIGHT = 30;
 #define SHRT_CHECK_MS      100UL
 #define SHRT_RECHECK_MS    500UL
 
-static int prevFreqIndex = -1;
-static char prevTimeStr[6] = "99:99";
+static int prevFreqIndex         =      -1;
+static char prevTimeStr[6]       = "99:99";
 static char prevAngelZTimeStr[6] = "00:00";
-static int prevLevelValue = -1;
-static int prevLevelBars = -1;
-static bool prevLevelNoSignal = true;
-static bool treatmentScreenDrawn = false;
+static int prevLevelValue        =      -1;
+static int prevLevelBars         =      -1;
+static bool prevLevelNoSignal    =    true;
+static bool treatmentScreenDrawn =   false;
 
 // Emergency short protection state
 bool emergencyShortDetected = false;
-bool shortRechecking = false;
+bool shortRechecking        = false;
 
-unsigned long shortBlockStartTime = 0;
+unsigned long shortBlockStartTime   = 0;
 unsigned long shortRecheckStartTime = 0;
-unsigned long shortPausedTotal = 0;
-unsigned long lastShortBeepTime = 0;
-unsigned long lastShortCheckTime = 0;
+unsigned long shortPausedTotal      = 0;
+unsigned long lastShortBeepTime     = 0;
+unsigned long lastShortCheckTime    = 0;
 
 // Software state of amplifier pins
 bool ampOutputOpen = false;
-bool ampPowerOn = false;
+bool ampPowerOn    = false;
 
 // Battery low protection state
-bool batteryLowLatched = false;
+bool batteryLowLatched   = false;
 bool batteryAlertPending = false;
-byte batteryLowCount = 0;
+byte batteryLowCount     =     0;
 unsigned long lastBatteryCheckTime = 0;
 
 // AngelZ constants
 #define ANGELZ_TOTAL_POINTS 48
 
-const int ANGELZ_SPLIT_POINT = 24;
-const int ANGELZ_NUMBER_OF_CYCLES = 59;
-const float ANGELZ_DELAY_SCALE = 3.734f;
+const int ANGELZ_SPLIT_POINT      =     24;
+const int ANGELZ_NUMBER_OF_CYCLES =     59;
+const float ANGELZ_DELAY_SCALE    = 3.734f;
 
 float angelz_valueStart[ANGELZ_NUMBER_OF_CYCLES] = {
   20.0, 15.0, 18.0, 25.0, 22.0, 30.0, 21.0, 35.0, 23.0, 40.0,
